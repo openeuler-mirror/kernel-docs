@@ -203,6 +203,9 @@ openEuler Kernel SIG 的社区角色由 Contributor（贡献者）、Committer�
 
 Committer 权限的配置分为以下两步：
 
-1. **申请 Committer 身份**（没有 Committer 身份的需要做这一步，已经是 Committer 的可直接跳过）：到 openEuler community 仓库 Kernel SIG 的 [sig-info.yaml](https://gitcode.com/openeuler/community/blob/master/sig/Kernel/sig-info.yaml) 提交 PR，将个人 atomgit id、姓名拼音、邮箱（用于 Signed-off-by）添加到 `committers:` 下方。提交 PR 后，需 Committer 信息涉及的人员评论 /lgtm，之后等待合入即可。
+1. **申请 Committer 身份**（没有 Committer 身份的需要做这一步，已经是 Committer 的可直接跳过）：
+   - **申报例会议题**：申请 Committer 身份需到 Kernel SIG 例会上申报议题，申报链接：[https://etherpad.openeuler.org/p/Kernel-meetings](https://etherpad.openeuler.org/p/Kernel-meetings)。
+   - **提交 PR**：评审通过后，到 openEuler community 仓库 Kernel SIG 的 [sig-info.yaml](https://gitcode.com/openeuler/community/blob/master/sig/Kernel/sig-info.yaml) 提交 PR，将个人 atomgit id、姓名拼音、邮箱（用于 Signed-off-by）添加到 `committers:` 下方，并将例会议题纪要截图附到 PR 里。
+   - **等待合入**：提交 PR 后，需 PR 改动涉及的人员 以及至少 1 个 Maintainer 成员评论 /lgtm，之后等待 TC 委员合入即可。
 
 2. **配置 Committer 负责的模块**：到内核源码仓根目录下修改 CODEOWNERS 文件（如 OLK-6.6 的 [CODEOWNERS](https://atomgit.com/openeuler/kernel/blob/OLK-6.6/CODEOWNERS)），按照 [CODEOWNERS 规则](https://docs.atomgit.com/docs/help/home/org_project/project_manage/file_operations/code-owners/#codeowners-file)修改。修改后，可执行 `./scripts/get_codeowner.py` 验证指定模块的 Committer 配置是否符合预期。

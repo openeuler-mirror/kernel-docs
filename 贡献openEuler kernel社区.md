@@ -100,7 +100,7 @@ openEuler kernel 源码仓的分支按类型分为以下三种：
   └─ 4.19 ─→ openEuler-1.0-LTS（开发&维护分支）
 ```
 
-> **提示**：在大多数情况下，您的补丁**只需要**提交到开发分支（如 OLK-6.6），社区会每周自动同步 bugfix/CVE 补丁到对应的维护分支，新特性则会在新 SP 版本发布时通过 rebase 同步到维护分支。
+> **提示**：在大多数情况下，您的补丁**只需要**提交到开发分支（如 OLK-6.6），社区会尽量做到每周同步一次 bugfix/CVE 补丁到维护分支（如 openEuler-24.03* ）。当然，有时因代码冲突、补丁 bugfix 标识不清晰等原因存在同步不及时或漏同步的情况，如您希望手上的补丁尽快进入到维护分支里面，则不要依赖该机制，最好自行提交同步 PR 到维护分支。
 
 ### 制品仓与源码仓分支对应
 
@@ -111,6 +111,17 @@ openEuler kernel 源码仓的分支按类型分为以下三种：
 | openEuler-24.03-LTS-Next | OLK-6.6 |
 | openEuler-24.03* | openEuler-24.03* |
 
+### 版本号说明
+
+openEuler kernel 的版本号形如 `6.6.0-XXX.Y.Z`（`6.6.0` 对应上游内核版本）：在开发分支上，`XXX` 为演进版本号，`Y.Z` 保持 `0.0`，基本上按每周一个版本演进；在维护分支上，版本号从开发分支对应的 `6.6.0-XXX.0.0` tag 检出，`Y` 指示 SP 版本，`Z` 为该 SP 分支上的递增演进版本号。
+
+以 6.6 内核为例，各分支版本号的含义如下：
+
+| 版本号 | 所在分支 | 说明 |
+|--------|---------|------|
+| 6.6.0-178.0.0 | OLK-6.6 开发分支 | `178` 为开发分支的演进版本号，基本上按每周一个版本演进 |
+| 6.6.0-145.3.22 | SP3 维护分支 | 从 OLK-6.6 的 6.6.0-145.0.0 tag 检出，倒数第二位 `3` 指 SP3，最后一位 `22` 指在 SP3 分支上的递增演进版本 |
+| 6.6.0-159.4.13 | SP4 维护分支 | 含义同上：SP4 分支的 tag，从 6.6.0-159.0.0 检出，演进了 13 个版本 |
 
 ## 贡献规范
 
@@ -191,7 +202,7 @@ git send-email -to="kernel@openeuler.org" --suppress-cc=all <patches>
 
 您可以[点击此处](https://git-scm.com/docs/git-send-email)查看使用 git-send-email 发送补丁程序指引。
 
-在大多数情况下，您的补丁**只需要**发送到开发分支，每周会自动同步开发分支的 bugfix/cve 补丁到维护分支，新特性则会在新 SP 版本发布时通过 rebase 同步。您可以检出维护分支查看同步情况。
+在大多数情况下，您的补丁**只需要**发送到开发分支，每周会自动同步开发分支的 bugfix/cve 补丁到维护分支，新特性则会在新 SP 版本发布时通过 rebase 同步。您可以检出维护分支查看同步情况。如您对同步时效性有要求，请参考[仓库分支关系](#仓库分支关系)章节的说明，自行提交同步 PR。
 
 ## 成为 Committer / Maintainer
 
@@ -203,6 +214,9 @@ openEuler Kernel SIG 的社区角色由 Contributor（贡献者）、Committer�
 
 Committer 权限的配置分为以下两步：
 
-1. **申请 Committer 身份**（没有 Committer 身份的需要做这一步，已经是 Committer 的可直接跳过）：到 openEuler community 仓库 Kernel SIG 的 [sig-info.yaml](https://gitcode.com/openeuler/community/blob/master/sig/Kernel/sig-info.yaml) 提交 PR，将个人 atomgit id、姓名拼音、邮箱（用于 Signed-off-by）添加到 `committers:` 下方。提交 PR 后，需 Committer 信息涉及的人员评论 /lgtm，之后等待合入即可。
+1. **申请 Committer 身份**（没有 Committer 身份的需要做这一步，已经是 Committer 的可直接跳过）：
+   - **申报例会议题**：申请 Committer 身份需到 Kernel SIG 例会上申报议题，申报链接：[https://etherpad.openeuler.org/p/Kernel-meetings](https://etherpad.openeuler.org/p/Kernel-meetings)。
+   - **提交 PR**：评审通过后，到 openEuler community 仓库 Kernel SIG 的 [sig-info.yaml](https://gitcode.com/openeuler/community/blob/master/sig/Kernel/sig-info.yaml) 提交 PR，将个人 atomgit id、姓名拼音、邮箱（用于 Signed-off-by）添加到 `committers:` 下方，并将例会议题纪要截图附到 PR 里。
+   - **等待合入**：提交 PR 后，需 PR 改动涉及的人员 以及至少 1 个 Maintainer 成员评论 /lgtm，之后等待 TC 委员合入即可。
 
 2. **配置 Committer 负责的模块**：到内核源码仓根目录下修改 CODEOWNERS 文件（如 OLK-6.6 的 [CODEOWNERS](https://atomgit.com/openeuler/kernel/blob/OLK-6.6/CODEOWNERS)），按照 [CODEOWNERS 规则](https://docs.atomgit.com/docs/help/home/org_project/project_manage/file_operations/code-owners/#codeowners-file)修改。修改后，可执行 `./scripts/get_codeowner.py` 验证指定模块的 Committer 配置是否符合预期。
